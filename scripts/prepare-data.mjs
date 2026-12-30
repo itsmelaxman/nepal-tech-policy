@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const SOURCE_DIR = path.join(ROOT, "reference-govtech", "directory", "data");
+const sourceDirs = ["reference-govtech", "GovTech", "../reference-govtech"]
+  .map((repo) => path.join(ROOT, repo, "directory", "data"));
 const PUBLIC_DATA_DIR = path.join(ROOT, "public", "data");
 const SRC_DATA_DIR = path.join(ROOT, "src", "data");
 
@@ -83,12 +84,19 @@ function cleanCard(card) {
 }
 
 function main() {
-  const cardsPath = path.join(SOURCE_DIR, "cards.json");
-  const districtsPath = path.join(SOURCE_DIR, "districts.json");
-
-  if (!fs.existsSync(cardsPath) || !fs.existsSync(districtsPath)) {
-    throw new Error("Missing reference-govtech data files.");
+  const sourceDir = sourceDirs.find((dir) =>
+    ["cards.json", "districts.json"].every((file) =>
+      fs.statSync(path.join(dir, file), { throwIfNoEntry: false })?.isFile()
+    )
+  );
+  if (!sourceDir) {
+    throw new Error(
+      "Missing GovTech cards.json or districts.json. From nepal-tech-policy run " +
+      "git clone https://github.com/nirajbhusal/GovTech.git reference-govtech"
+    );
   }
+  const cardsPath = path.join(sourceDir, "cards.json");
+  const districtsPath = path.join(sourceDir, "districts.json");
 
   fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
   fs.mkdirSync(SRC_DATA_DIR, { recursive: true });

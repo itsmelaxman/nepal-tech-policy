@@ -4,4 +4,12 @@ out/
 .env*.local
 .DS_Store
 npm-debug.log*
-.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/pages.yml
+/pages-dist/
+
+/GovTech/
+/reference-govtech/
+/.pages-*/
