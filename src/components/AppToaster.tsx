@@ -1,11 +1,12 @@
 "use client";
 
+import { CircleCheck, CircleAlert } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 
 export function AppToaster() {
   return (
     <Toaster
-      position="top-center"
+      position="top-right"
       toastOptions={{
         duration: 2400,
         style: {
@@ -19,12 +20,10 @@ export function AppToaster() {
           border: "none",
         },
         success: {
-          iconTheme: {
-            primary: "#FFFFFF",
-            secondary: "#003893",
-          },
+          icon: <CircleCheck size={20} aria-hidden="true" />,
         },
         error: {
+          icon: <CircleAlert size={20} aria-hidden="true" />,
           style: {
             background: "#DC143C",
             color: "#FFFFFF",

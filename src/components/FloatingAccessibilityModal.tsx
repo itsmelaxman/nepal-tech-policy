@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Accessibility, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 import { useAccessibility } from "./AccessibilityContext";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-export function FloatingAccessibilityModal() {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
+export function FloatingAccessibilityModal({ open, setOpen }: {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const {
@@ -26,22 +28,24 @@ export function FloatingAccessibilityModal() {
 
   useEffect(() => {
     if (!open) return;
+    const trigger = document.activeElement;
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        triggerRef.current?.focus();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, [open, setOpen]);
 
   const handleClose = () => {
     setOpen(false);
-    triggerRef.current?.focus();
   };
 
   const hasCustomSettings =
@@ -50,7 +54,6 @@ export function FloatingAccessibilityModal() {
   return (
     <>
       <button
-        ref={triggerRef}
         type="button"
         className="a11y-fab"
         aria-label={t.a11y.floatingLabel}
@@ -58,22 +61,7 @@ export function FloatingAccessibilityModal() {
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="4.5" r="1.8" />
-          <path d="M5 8.5h14" />
-          <path d="M12 8.5v5.5" />
-          <path d="M9 20l3-6 3 6" />
-        </svg>
+        <Accessibility size={26} aria-hidden="true" />
       </button>
 
       {open && (
@@ -109,7 +97,7 @@ export function FloatingAccessibilityModal() {
                 aria-label={t.a11y.closeModal}
                 onClick={handleClose}
               >
-                ✕
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 

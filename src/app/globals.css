@@ -1,8 +1,8 @@
 /* ==========================================================================
    Nepal Tech Policy Guide — Full-Width ChatGPT-Style Civic Workspace
-   Typography: Poppins (16px readable base, all rem-scaled)
+   Typography: Mukta (16px readable base, all rem-scaled)
    Colors: White (#FFFFFF), Deep Blue (#003893), Crimson (#DC143C)
-   Surface: 100% Border-less & Shadow-less
+   Surface: Flat cards with outlined document actions
    ========================================================================== */
 
 :root {
@@ -103,7 +103,7 @@ html[data-motion="reduced"] *::after {
 
 body {
   margin: 0;
-  font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-mukta), system-ui, -apple-system, sans-serif;
   background-color: var(--color-white);
   color: var(--color-ink);
   font-size: 1rem;
@@ -113,10 +113,6 @@ body {
   overflow-x: clip;
 }
 
-html[lang="ne"] body,
-[lang="ne"] {
-  font-family: var(--font-mukta), var(--font-poppins), system-ui, -apple-system, sans-serif;
-}
 
 button,
 input,
@@ -213,12 +209,21 @@ a:hover {
   text-decoration: none;
 }
 
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--color-crimson);
-  flex-shrink: 0;
+.brand-mark, .starter-icon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0.4rem;
+  background: var(--color-blue-soft);
+  color: var(--color-blue);
+  border-radius: var(--radius-sm);
+}
+
+.brand-mark {
+  color: white;
+  background: var(--color-blue);
 }
 
 .icon-btn {
@@ -262,7 +267,7 @@ a:hover {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.5rem;
   padding: 0.55rem 0.65rem;
   border-radius: var(--radius-sm);
@@ -275,6 +280,11 @@ a:hover {
   cursor: pointer;
 }
 
+.sidebar-item-btn svg {
+  flex: none;
+  color: var(--color-blue);
+}
+
 .sidebar-item-btn:hover {
   background-color: var(--color-surface-alt);
   color: var(--color-ink);
@@ -282,13 +292,19 @@ a:hover {
 }
 
 .sidebar-item-btn[aria-current="true"],
-.sidebar-item-btn[aria-current="page"] {
-  background-color: var(--color-blue-soft);
-  color: var(--color-blue);
+.sidebar-item-btn[aria-current="page"],
+.lang-btn[aria-pressed="true"] {
+  background-color: var(--color-blue);
+  color: var(--color-white);
   font-weight: 600;
 }
 
+.sidebar-item-btn[aria-current] :is(svg, .sidebar-count) {
+  color: inherit;
+}
+
 .sidebar-count {
+  margin-left: auto;
   font-size: 0.78rem;
   color: var(--color-ink-muted);
   flex-shrink: 0;
@@ -354,11 +370,6 @@ a:hover {
   min-height: 32px;
 }
 
-.lang-btn[aria-pressed="true"] {
-  background-color: var(--color-white);
-  color: var(--color-blue);
-  font-weight: 600;
-}
 
 /* Centered ChatGPT Reading Column */
 .gpt-content-wrap {
@@ -379,10 +390,10 @@ a:hover {
 
 .gpt-hero h1 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   font-weight: 600;
   color: var(--color-ink);
-  letter-spacing: -0.02em;
+  text-wrap: balance;
   line-height: 1.25;
 }
 
@@ -404,6 +415,11 @@ a:hover {
 }
 
 .gpt-prompt-input-row {
+  background: var(--color-white);
+  border: 1px solid #94a3b8;
+  border-radius: var(--radius-md);
+  padding: 0.2rem 0.35rem 0.2rem 0.85rem;
+  min-height: 52px;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -416,6 +432,35 @@ a:hover {
   color: var(--color-ink);
   font-size: 1rem;
   padding: 0.35rem 0;
+}
+
+.gpt-prompt-input-row:focus-within {
+  border-color: var(--color-blue);
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+
+.gpt-prompt-input:focus-visible { outline: none; }
+.gpt-prompt-input::-webkit-search-cancel-button { display: none; }
+.gpt-prompt-input-row > svg { flex: none; }
+
+.clear-query {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  padding: 0 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-blue);
+  background: var(--color-blue-soft);
+  cursor: pointer;
+}
+
+.clear-query:hover {
+  background: var(--color-blue);
+  color: white;
 }
 
 .gpt-prompt-input::placeholder {
@@ -461,7 +506,26 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.policy-actions-col .btn {
+  background: var(--color-white);
+  color: var(--color-blue);
+  border: 1px solid currentColor;
+  padding: 0.4rem 0.75rem;
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.policy-actions-col button.btn {
+  color: var(--color-ink-secondary);
+}
+
+.policy-actions-col .btn:hover {
+  background: var(--color-blue-soft);
+  text-decoration: none;
 }
 
 .policy-detail-box {
@@ -475,9 +539,9 @@ a:hover {
   min-width: 0;
 }
 
-.wrap-url {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+.policy-detail-box strong {
+  font-weight: 600;
+  color: var(--color-ink-secondary);
 }
 
 .gpt-select {
@@ -568,6 +632,10 @@ a:hover {
   font-size: 1.08rem;
   font-weight: 600;
   color: var(--color-ink);
+}
+
+.policy-alt:lang(en) {
+  font-size: 0.875rem;
 }
 
 .policy-alt {
@@ -789,7 +857,16 @@ a:hover {
   color: var(--color-ink-muted);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-weight: 600;
+}
+
 .disclaimer-tag {
+  font-size: 1rem;
+  margin: 0;
   color: var(--color-crimson);
   font-weight: 600;
 }
@@ -853,4 +930,109 @@ a:hover {
   .a11y-option-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.document-reader h1 {
+  font-size: 1.35rem;
+  text-wrap: balance;
+}
+
+.document-reader iframe {
+  width: 100%;
+  height: 75dvh;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+@media (max-width: 480px) {
+  .gpt-topbar-left .brand-mark { display: none; }
+  .gpt-topbar-left { gap: 0.25rem; }
+  .gpt-topbar-title { line-height: 1.25; }
+}
+
+@keyframes reveal-content {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .starter-card, .policy-detail-box, .document-reader {
+    animation: reveal-content 300ms ease-out backwards;
+  }
+  .starter-card:nth-child(2) { animation-delay: 45ms; }
+  .starter-card:nth-child(3) { animation-delay: 90ms; }
+  .starter-card:nth-child(4) { animation-delay: 135ms; }
+  .starter-card, .sidebar-item-btn, .policy-actions-col .btn, .starter-icon {
+    transition: transform 220ms ease-out, background-color 180ms ease, color 180ms ease;
+  }
+  .starter-card:is(:hover, :focus-visible) { transform: translateY(-3px); }
+  .starter-card:is(:hover, :focus-visible) .starter-icon {
+    background: var(--color-blue);
+    color: white;
+    transform: scale(1.06);
+  }
+  .policy-actions-col .btn:active { transform: scale(0.97); }
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --nav-height: calc(3.6rem + 14px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--nav-height);
+  }
+
+  .a11y-fab { display: none; }
+  .gpt-main-col { padding-bottom: var(--nav-height); }
+  #policy-search-input { scroll-margin-top: 7rem; }
+  .document-reader iframe { height: max(14rem, calc(100dvh - var(--nav-height) - 13rem)); }
+
+  .mobile-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--nav-height);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--color-white);
+    border-top: 1px solid var(--color-surface-alt);
+    box-shadow: 0 -5px 20px rgb(15 23 42 / 5%);
+  }
+
+  .mobile-nav > :is(a, button) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: transparent;
+    color: var(--color-ink-muted);
+    font-size: min(0.8rem, 4vw);
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav svg {
+    width: 3.15rem;
+    max-width: 90%;
+    height: 1.85rem;
+    padding: 4px;
+    border-radius: 2rem;
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .mobile-nav :is([aria-current], [aria-expanded="true"]) {
+    background: var(--color-blue);
+    color: var(--color-white);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+  }
+
+  .mobile-nav :active svg { transform: scale(0.9); }
 }
