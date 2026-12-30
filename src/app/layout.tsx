@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Mukta, Poppins } from "next/font/google";
+import { Mukta } from "next/font/google";
 import "./globals.css";
 import { AccessibilityProvider } from "@/components/AccessibilityContext";
 import { AppToaster } from "@/components/AppToaster";
-import { FloatingAccessibilityModal } from "@/components/FloatingAccessibilityModal";
 import { PolicyFilterProvider } from "@/components/PolicyFilterContext";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { AppShell } from "@/components/AppShell";
 import { SkipLink } from "@/components/SkipLink";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-poppins",
-});
 
 const mukta = Mukta({
   subsets: ["devanagari", "latin"],
@@ -30,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Nepal Tech Policy Guide",
   },
   description:
-    "Independent, accessible, security-hardened guide to Nepal's 309 technology policies, cyber laws, digital payment rules, and governance frameworks.",
+    "Search Nepal’s technology laws, policies and regulations in English or Nepali. Explore topics from digital payments to cybersecurity and find original documents.",
   referrer: "no-referrer",
 };
 
@@ -43,6 +35,9 @@ const CSP_POLICY = [
   "img-src 'self' data:",
   "font-src 'self'",
   isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+  process.env.NEXT_PUBLIC_PAGES === "true"
+    ? "frame-src https://*.gov.np https://nchl.com.np https://cdsc.com.np"
+    : "frame-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
@@ -52,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${mukta.variable}`}
+      className={mukta.variable}
       data-text-size="normal"
       data-contrast="standard"
       data-spacing="normal"
@@ -69,7 +64,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <PolicyFilterProvider>
               <SkipLink />
               <AppShell>{children}</AppShell>
-              <FloatingAccessibilityModal />
               <AppToaster />
             </PolicyFilterProvider>
           </AccessibilityProvider>
