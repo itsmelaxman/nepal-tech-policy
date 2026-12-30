@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Select, { type StylesConfig } from "react-select";
+import Link from "next/link";
+import { isPdf } from "@/lib/documents";
+import { TopicIcon } from "../TopicIcon";
+import { Search, X, RotateCcw, ChevronDown, ChevronRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Select, { components, type DropdownIndicatorProps, type StylesConfig } from "react-select";
 import toast from "react-hot-toast";
 import policiesData from "@/data/govtech-policies.json";
-import { safeCopyText, sanitizeSearchQuery } from "@/lib/security";
+import { sanitizeSearchQuery } from "@/lib/security";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { usePolicyFilter } from "../PolicyFilterContext";
-import { SafeExternalLink } from "../SafeExternalLink";
+import { PolicyActions } from "../PolicyActions";
 
 interface SelectOption {
   value: string;
@@ -29,6 +33,14 @@ const STATUS_GROUPS: Record<string, string> = {
 };
 
 const PAGE_SIZE = 20;
+
+function DropdownIndicator(props: DropdownIndicatorProps<SelectOption, false>) {
+  return (
+    <components.DropdownIndicator {...props}>
+      <ChevronDown size={18} aria-hidden="true" />
+    </components.DropdownIndicator>
+  );
+}
 
 const selectStyles: StylesConfig<SelectOption, false> = {
   control: (base, state) => ({
@@ -82,6 +94,7 @@ const selectStyles: StylesConfig<SelectOption, false> = {
 export function HomeView() {
   const { locale, t } = useLanguage();
   const { selectedTopic, setSelectedTopic } = usePolicyFilter();
+  const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [statusGroup, setStatusGroup] = useState<"all" | "now" | "new" | "old">("all");
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
@@ -150,15 +163,6 @@ export function HomeView() {
     toast.success(t.toasts.filtersReset);
   };
 
-  const handleCopyUrl = async (url: string) => {
-    const ok = await safeCopyText(url);
-    if (ok) {
-      toast.success(t.toasts.linkCopied);
-    } else {
-      toast.error(t.toasts.copyFailed);
-    }
-  };
-
   const starters = [
     {
       topic: "privacy-and-cyber-security",
@@ -205,20 +209,9 @@ export function HomeView() {
       {/* ChatGPT-Style Search & React-Select Filter Box */}
       <div className="gpt-prompt-box" role="search">
         <div className="gpt-prompt-input-row">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#64748B"
-            strokeWidth="2"
-            aria-hidden="true"
-            style={{ flexShrink: 0 }}
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
+          <Search size={20} aria-hidden="true" />
           <input
+            ref={searchRef}
             id="policy-search-input"
             type="search"
             aria-label={t.workspace.searchLabel}
@@ -231,12 +224,23 @@ export function HomeView() {
               setPage(1);
             }}
           />
+          {query && (
+            <button type="button" className="clear-query" onClick={() => {
+              setQuery("");
+              setPage(1);
+              searchRef.current?.focus();
+            }}>
+              <X size={17} aria-hidden="true" />
+              {t.common.clearSearch}
+            </button>
+          )}
         </div>
 
         <div className="gpt-prompt-controls">
           <div className="select-row">
             <div className="react-select-wrap">
               <Select<SelectOption, false>
+                components={{ DropdownIndicator }}
                 instanceId="subject-select"
                 inputId="subject-select-input"
                 aria-label={t.nav.subjectsHeading}
@@ -255,6 +259,7 @@ export function HomeView() {
 
             <div className="react-select-wrap">
               <Select<SelectOption, false>
+                components={{ DropdownIndicator }}
                 instanceId="status-select"
                 inputId="status-select-input"
                 aria-label={t.workspace.statusLabel}
@@ -273,7 +278,8 @@ export function HomeView() {
           </div>
 
           {hasActiveFilter && (
-            <button type="button" className="link-action" onClick={handleReset}>
+            <button type="button" className="btn btn-blue" onClick={handleReset}>
+              <RotateCcw size={16} aria-hidden="true" />
               {t.common.resetFilters}
             </button>
           )}
@@ -293,6 +299,7 @@ export function HomeView() {
                 setPage(1);
               }}
             >
+              <span className="starter-icon"><TopicIcon topic={s.topic} /></span>
               <h2 className="starter-title">{s.title}</h2>
               <p className="starter-desc">{s.desc}</p>
             </button>
@@ -328,6 +335,7 @@ export function HomeView() {
             const kind = locale === "ne" ? p.kindNe : p.kindEn;
             const statusLabel = t.statuses[p.status] ?? p.status;
             const isExpanded = expandedSlug === p.slug;
+            const DisclosureIcon = isExpanded ? ChevronDown : ChevronRight;
 
             return (
               <article key={p.slug} className="policy-row-card">
@@ -340,7 +348,7 @@ export function HomeView() {
                       className="policy-expand-btn"
                     >
                       <h2 className="policy-title">
-                        {isExpanded ? "▾ " : "▸ "}
+                        <DisclosureIcon size="1em" aria-hidden="true" />{" "}
                         {primaryTitle}
                       </h2>
                     </button>
@@ -351,22 +359,7 @@ export function HomeView() {
                     )}
                   </div>
 
-                  <div className="policy-actions-col">
-                    {p.officialUrl && (
-                      <>
-                        <SafeExternalLink href={p.officialUrl} className="btn btn-soft">
-                          {p.sourceLabel || t.common.readSource} ↗
-                        </SafeExternalLink>
-                        <button
-                          type="button"
-                          className="btn btn-soft"
-                          onClick={() => handleCopyUrl(p.officialUrl)}
-                        >
-                          {t.common.copyLink}
-                        </button>
-                      </>
-                    )}
-                  </div>
+                  {p.officialUrl && <PolicyActions slug={p.slug} url={p.officialUrl} title={primaryTitle} />}
                 </div>
 
                 {summary && <p className="policy-summary">{summary}</p>}
@@ -375,23 +368,25 @@ export function HomeView() {
                   <div className="policy-detail-box">
                     {p.shortName && (
                       <p style={{ margin: 0 }}>
-                        <strong>Short Name:</strong> {p.shortName}
+                        <strong>{t.common.shortName}:</strong> {p.shortName}
                       </p>
                     )}
                     {p.dateText && (
                       <p style={{ margin: 0 }}>
-                        <strong>Date:</strong> {p.dateText}
+                        <strong>{t.common.date}:</strong> {p.dateText}
                       </p>
                     )}
                     <p style={{ margin: 0 }}>
-                      <strong>Subject:</strong> {topicMap.get(p.topic) ?? p.topic}
+                      <strong>{t.common.subject}:</strong> {topicMap.get(p.topic) ?? p.topic}
                     </p>
-                    {p.officialUrl && (
+                    {!isPdf(p.officialUrl) && (
+                      <Link href={`/documents/${p.slug}/`} prefetch={false} className="link-action">
+                        {primaryTitle}
+                      </Link>
+                    )}
+                    {p.sourceLabel && (
                       <p style={{ margin: 0 }}>
-                        <strong>Official Document:</strong>{" "}
-                        <SafeExternalLink href={p.officialUrl} className="link-action wrap-url">
-                          {p.officialUrl} ↗
-                        </SafeExternalLink>
+                        <strong>{t.common.source}:</strong> <bdi lang="en">{p.sourceLabel}</bdi>
                       </p>
                     )}
                   </div>
