@@ -1,0 +1,545 @@
+{
+  "read_on": "2026-12-29",
+  "regulators": [
+    {
+      "id": "moic",
+      "category": "federal",
+      "name": "सूचना तथा सञ्चार मन्त्रालय",
+      "name_en": "Ministry of Information and Communication",
+      "kind": "Ministry",
+      "location": "सिंहदरबार, काठमाडौं",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "९७७-१-४२११५५६",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@moic.gov.np",
+      "website": "https://moic.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "श्री बिष्णु प्रसाद कोइराला",
+        "title": "सहसचिव",
+        "phone": "9851323945",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "grievance": {
+        "name": "श्री सबिन सिंह चौधरी",
+        "title": "उप-सचिव",
+        "phone": "01-4211771",
+        "email": "sabinsingh.chaudhary@nepal.gov.np",
+        "url": "https://gunaso.opmcm.gov.np/en"
+      },
+      "status": "live",
+      "source": "https://moic.gov.np/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "mosti",
+      "category": "federal",
+      "name": "विज्ञान, प्रविधि तथा नवप्रवर्तन मन्त्रालय",
+      "name_en": "Ministry of Science, Technology and Innovation",
+      "kind": "Ministry",
+      "location": "सिंहदरबार, काठमाडौँ, नेपाल।",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "०१-४२००५३९ | ०१-४२००५४०",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@mosti.gov.np",
+      "website": "https://mosti.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "कुमारी ज्योती जोशी",
+        "title": "सह सचिव",
+        "phone": "9851407524",
+        "email": "spokeperson@mosti.gov.np"
+      },
+      "information_officer": {
+        "name": "अमित आचार्य",
+        "title": "सि.डि.ई.",
+        "phone": "9851407523",
+        "email": "informationofficer@mosti.gov.np"
+      },
+      "grievance": {
+        "name": "शिला खतिवडा",
+        "title": "सि.डि.के.",
+        "phone": "9851407534",
+        "email": "info@mosti.gov.np",
+        "url": "https://gunaso.opmcm.gov.np/en"
+      },
+      "status": "live",
+      "source": "https://mosti.gov.np/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "nta",
+      "category": "authority",
+      "name": "नेपाल दूरसञ्चार प्राधिकरण",
+      "name_en": "Nepal Telecommunications Authority",
+      "kind": "Regulator",
+      "location": "Jamal, Kathmandu, Nepal (G.P.O. Box No.: 9754)",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "Phone No.: +977-01-5355474",
+      "toll_free": "",
+      "fax": "+977-1-5355250",
+      "whatsapp": "",
+      "email": "info@nta.gov.np",
+      "website": "https://www.nta.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "grievance": {
+        "name": "",
+        "title": "Complaint Handling System",
+        "phone": "",
+        "email": "",
+        "url": "https://complain.nta.gov.np/"
+      },
+      "status": "live",
+      "source": "https://www.nta.gov.np/contactus",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "nic",
+      "category": "commission",
+      "name": "राष्ट्रिय सूचना आयोग",
+      "name_en": "National Information Commission",
+      "kind": "Other commission",
+      "location": "त्रिपुरेश्वर, काठमाडौं",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "014596544 | 4596984 | पुनरावेदन सम्बन्धी जानकारीका लागि: 01-5909739",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@nic.gov.np | appeal@nic.gov.np | planning@nic.gov.np",
+      "website": "https://nic.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "पुरूषोत्तम सुबेदी",
+        "title": "सूचना अधिकारी",
+        "phone": "९८५१४१५३५३",
+        "email": "suchanadhikari@nic.gov.np"
+      },
+      "grievance": {
+        "name": "",
+        "title": "{% trans 'हेलो सरकार' % } गुनासो दर्ता गर्नुहोस्",
+        "phone": "",
+        "email": "",
+        "url": "https://gunaso.opmcm.gov.np/en"
+      },
+      "status": "live",
+      "source": "https://nic.gov.np/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "nrb",
+      "category": "authority",
+      "name": "नेपाल राष्ट्र बैंक",
+      "name_en": "Nepal Rastra Bank",
+      "kind": "Regulator",
+      "location": "Baluwatar Kathmandu, Nepal, P.O. Box 73",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "Central Office: 977 1 5719641, 5719642, 5719643, 5719653, 5719659 | Banking Department, Thapathali: 977-1-5925572, 977-1-5925573, 977-1-5925574, 977-1-5925575 | Nepal Rastra Bank, Biratnagar: 977-21-442190, 977-21-442058, 977-21-442772",
+      "toll_free": "",
+      "fax": "977 1 5719601",
+      "whatsapp": "",
+      "email": "",
+      "website": "https://www.nrb.org.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "Mr. Guru Prasad Paudel",
+        "title": "Spokesperson",
+        "phone": "+977-1-5719641/42/43/44, (Ext: 2105); Mob: +977-9767983232",
+        "email": "spokesperson@nrb.org.np"
+      },
+      "information_officer": {
+        "name": "Ms. Sudha Shrestha",
+        "title": "Deputy Spokesperson & Information Officer",
+        "phone": "+977-01-5719603 (Ext. 2141); Mob: +977-9741803278",
+        "email": "information@nrb.org.np"
+      },
+      "grievance": {
+        "name": "",
+        "title": "Financial Consumer Protection Portal (गुनासो दर्ता)",
+        "phone": "",
+        "email": "",
+        "url": "http://gunaso.nrb.org.np/"
+      },
+      "status": "live",
+      "source": "https://www.nrb.org.np/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "police",
+      "category": "authority",
+      "name": "नेपाल प्रहरी",
+      "name_en": "Nepal Police",
+      "kind": "Department and service",
+      "location": "नेपाल प्रहरी प्रधान कार्यालय, नक्साल, काठमाण्डौ",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "नेपाल प्रहरी प्रधान कार्यालय: +९७७-०१-५७१९९०० | प्रहरी कन्ट्रोल: १०० | काठमाण्डौं उपत्यका प्रहरी कार्यालय रानीपोखरी (प्रवक्ता): 9851260460",
+      "toll_free": "१६६००१४१५१६",
+      "fax": "",
+      "whatsapp": "",
+      "email": "",
+      "website": "https://www.nepalpolice.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "grievance": {
+        "name": "",
+        "title": "उजुरी तथा गुनासो",
+        "phone": "",
+        "email": "",
+        "url": "https://nepalpolice.gov.np/ujuri-gunaso-form/"
+      },
+      "status": "live",
+      "source": "https://nepalpolice.gov.np/ne/about-us/information-officer/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "o-doinepal",
+      "category": "office",
+      "name": "सुचना तथा प्रसारण विभाग",
+      "name_en": "Department of Information and Broadcasting",
+      "kind": "Under the Ministry of Information and Communication",
+      "location": "",
+      "location_from": "",
+      "district": "",
+      "province": "",
+      "phone": "",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "",
+      "website": "http://www.doinepal.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "grievance": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": "",
+        "url": ""
+      },
+      "status": "listed",
+      "source": "https://moic.gov.np/pages/1721009/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "o-presscouncilnepal",
+      "category": "office",
+      "name": "प्रेस काउन्सिल नेपाल",
+      "name_en": "Press Council Nepal",
+      "kind": "Under the Ministry of Information and Communication",
+      "location": "संचारग्राम, काठमाडौं",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "+977-1-5915354 | 015919678",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@presscouncilnepal.gov.np | presscouncilnepal@gmail.com | pcnmediamonitoring@gmail.com",
+      "website": "https://www.presscouncilnepal.gov.np/np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "श्री दीपक खनाल",
+        "title": "बरिष्ठ प्रशासकीय अधिकृत (प्रवक्ता)",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "श्री रामशरण बोहरा",
+        "title": "सह-प्रशासकीय अधिकृत (सूचना अधिकारी/सह-प्रवक्ता)",
+        "phone": "9851111272",
+        "email": "rsbohara@presscouncilnepal.gov.np"
+      },
+      "grievance": {
+        "name": "श्री रहमतुल्ला मियाँ",
+        "title": "(गुनासो सुन्ने अधिकारी)",
+        "phone": "",
+        "email": "",
+        "url": "https://complaint.presscouncilnepal.gov.np/"
+      },
+      "status": "live",
+      "source": "https://www.presscouncilnepal.gov.np/np/",
+      "read_on": "2026-12-29"
+    },
+    {
+      "id": "o-spc",
+      "category": "office",
+      "name": "सुरक्षण मुद्रण केन्द्र",
+      "name_en": "Security Printing Center",
+      "kind": "Under the Ministry of Information and Communication",
+      "location": "सिंहदरबार, काठमाडौं",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@spc.gov.np",
+      "website": "https://www.spc.gov.np/",
+      "office_head": {
+        "name": "श्री देवराज ढुंगाना",
+        "title": "कार्यकारी निर्देशक",
+        "phone": "4200645",
+        "email": "ed@spc.gov.np"
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "grievance": {
+        "name": "",
+        "title": "हेलो सरकार गुनासो दर्ता गर्नुहोस्",
+        "phone": "",
+        "email": "",
+        "url": "https://gunaso.opmcm.gov.np/en"
+      },
+      "status": "live",
+      "source": "https://www.spc.gov.np/",
+      "read_on": "2026-12-29"
+    },
+    {
+      "id": "o-nast",
+      "category": "office",
+      "name": "नेपाल विज्ञान तथा प्रविधि प्रज्ञा-प्रतिष्ठान",
+      "name_en": "Nepal Academy of Science and Technology (NAST)",
+      "kind": "Linked by the Ministry of Education and Sports",
+      "location": "Khumaltar, Lalitpur",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "+977-1-5253715 | 5253717 | 5253720",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "info@nast.org.np",
+      "website": "https://nast.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "Dr. Ram Chandra Poudel",
+        "title": "Senior Scientific Officer",
+        "phone": "9841304411",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "Manchita Aryal",
+        "title": "Senior Promotion Officer",
+        "phone": "9747744381",
+        "email": ""
+      },
+      "grievance": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": "",
+        "url": ""
+      },
+      "status": "live",
+      "source": "https://nast.gov.np/",
+      "read_on": "2026-12-28"
+    },
+    {
+      "id": "o-adboard",
+      "category": "office",
+      "name": "विज्ञापन बोर्ड",
+      "name_en": "Advertisement Board",
+      "kind": "Under the Ministry of Information and Communication",
+      "location": "बबरमहल, काठमाडौं",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "+९७७ ०१ ५९०९३४४ | ०१ ५९०९२४४ | ०१ ५९१९३४६",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "adboard.lok@gmail.com | info@adboard.gov.np",
+      "website": "https://adboard.gov.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "डिल्लिराम सुवेदी",
+        "title": "सूचना अधिकारी",
+        "phone": "९८५१३२९४४१",
+        "email": "adboard.lok@gmail.com"
+      },
+      "grievance": {
+        "name": "",
+        "title": "उजुरी",
+        "phone": "",
+        "email": "",
+        "url": "https://adboard.gov.np/complaint"
+      },
+      "status": "live",
+      "source": "https://adboard.gov.np/",
+      "read_on": "2026-12-29"
+    },
+    {
+      "id": "ntc",
+      "category": "authority",
+      "name": "नेपाल टेलिकम",
+      "name_en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+      "kind": "Public utility and company",
+      "location": "Central Office, Bhadrakali Plaza, Kathmandu Nepal",
+      "location_from": "site",
+      "district": "",
+      "province": "",
+      "phone": "Mobile and Roaming Service Related Query and Complaint Registration: 1498 (नेपाल टेलिकम नेटवर्कबाट डायल गर्न), 015901498 (अन्य नेटवर्कबाट डायल गर्न), +97715901498 (बाहिरबाट डायल गर्न) | PSTN, ADSL & FTTH Service related query and complaint registration: 198 (नेपाल टेलिकम नेटवर्कबाट डायल गर्न), 015190198 (अन्य नेटवर्कबाट डायल गर्न), +97715190198 (बाहिरबाट डायल गर्न) | PSTN Number Inquiry: 197",
+      "toll_free": "",
+      "fax": "",
+      "whatsapp": "",
+      "email": "roaming.support@ntc.net.np | ntc.cco@ntc.net.np | coo@ntc.net.np",
+      "website": "https://www.ntc.net.np/",
+      "office_head": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "email": ""
+      },
+      "spokesperson": {
+        "name": "Dr. Kamal Lamichhane",
+        "title": "(Manager)",
+        "phone": "Phone: 01-4210204; Mobile: 9851371415",
+        "email": ""
+      },
+      "information_officer": {
+        "name": "Neeraj Neupane",
+        "title": "Deputy Manager",
+        "phone": "Phone: 01-4210205; Mobile : 9851314981",
+        "email": "gunaso.nt@ntc.net.np"
+      },
+      "grievance": {
+        "name": "Neeraj Neupane",
+        "title": "Deputy Manager",
+        "phone": "Phone: 01-4210205; Mobile : 9851314981",
+        "email": "gunaso.nt@ntc.net.np",
+        "url": "https://www.ntc.net.np/post/shareholders-grievance"
+      },
+      "status": "live",
+      "source": "https://www.ntc.net.np/about-us/contact",
+      "read_on": "2026-12-28"
+    }
+  ]
+}

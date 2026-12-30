@@ -1,0 +1,30 @@
+{
+  "name": "nepal-tech-policy-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent, accessible, security-hardened Nepal Tech Policy & Digital Governance Guide with official directory data.",
+  "scripts": {
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "dev": "npm run prepare-data && next dev",
+    "build": "npm run prepare-data && next build",
+    "start": "next start",
+    "lint": "eslint src scripts",
+    "typecheck": "tsc --noEmit",
+    "security:audit": "npm audit --audit-level=moderate"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hot-toast": "^2.6.1",
+    "react-select": "^5.10.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "^15.3.0",
+    "typescript": "^5.7.0"
+  }
+}
