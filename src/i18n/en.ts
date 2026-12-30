@@ -1,17 +1,30 @@
 import type { Translations } from "./types";
 
 export const en: Translations = {
+  errors: {
+    missingTitle: "Page not found",
+    missingDetail: "This link may be outdated. Search the guide to find the policy you need.",
+    failedTitle: "This page couldn’t load",
+    failedDetail: "Try again or return to the policy guide.",
+    retry: "Try again",
+    home: "Go to policy guide",
+  },
   common: {
     siteName: "Nepal Tech Policy Guide",
     skipToContent: "Skip to main content",
     opensNewTab: "opens in a new tab",
+    clearSearch: "Clear",
     resetFilters: "Clear filters",
     previous: "Previous",
     next: "Next",
     pageOf: "Page {current} of {total}",
     languageLabel: "Language",
     toggleSidebar: "Toggle sidebar",
-    readSource: "View policy",
+    readSource: "Open document",
+    shortName: "Short name",
+    date: "Date",
+    subject: "Subject",
+    source: "Source",
     copyLink: "Copy link",
     copied: "Copied",
     allSubjects: "All subjects",
@@ -26,6 +39,11 @@ export const en: Translations = {
     a11yReset: "Accessibility settings reset to default",
   },
   nav: {
+    navigation: "Main navigation",
+    home: "Home",
+    search: "Search",
+    topics: "Topics",
+    settings: "Settings",
     allPolicies: "All Policies (309)",
     subjectsHeading: "Policy Subjects",
     securityA11y: "Security & Accessibility",
@@ -42,7 +60,7 @@ export const en: Translations = {
     sizeLarge: "Large",
     sizeXLarge: "Extra Large",
     displayModesLabel: "Visual & Motion Modes",
-    highContrast: "High Contrast (WCAG AAA)",
+    highContrast: "High Contrast",
     clearSpacing: "Clear Spacing",
     reduceMotion: "Reduce Motion",
     resetAll: "Reset to Defaults",
@@ -82,63 +100,36 @@ export const en: Translations = {
     lapsed: "Lapsed or withdrawn",
   },
   securityPage: {
-    badge: "Engineering & Compliance",
-    title: "Security & Accessibility Standards",
-    subtitle:
-      "How this static Next.js application protects user privacy on GitHub Pages and ensures WCAG 2.1 AA+ accessibility.",
-    secHeading: "Industry-Standard Security Controls",
+    title: "Security & Accessibility",
+    subtitle: "You can search the guide and read documents without an account.",
+    secHeading: "Privacy and document safety",
     secItems: [
       {
-        title: "Strict Content Security Policy (CSP)",
-        desc: "Restricts default-src, connect-src, and font-src to 'self', blocks object-src 'none', form-action 'none', and base-uri 'self'.",
+        title: "Search and preferences",
+        desc: "Search runs in your browser. The guide saves your language and display settings on this device. Clearing site data removes those preferences.",
       },
       {
-        title: "Zero Unsafe HTML Injection",
-        desc: "No dangerouslySetInnerHTML, no eval(), and ESLint rules enforcing no-eval, no-implied-eval, and no-script-url.",
-      },
-      {
-        title: "URL Protocol Sanitization",
-        desc: "All external links pass through sanitizeUrl() allowing only https:, http:, mailto:, and tel:.",
-      },
-      {
-        title: "Tabnabbing & Referrer Protection",
-        desc: "Every external link enforces rel=\"noopener noreferrer\" and referrerPolicy=\"no-referrer\".",
-      },
-      {
-        title: "ReDoS-Safe Input Handling",
-        desc: "Search inputs strip ASCII control characters, cap length at 120 characters, and use linear substring matching.",
-      },
-      {
-        title: "Zero Third-Party Trackers",
-        desc: "No external CDNs, analytics scripts, or tracking cookies.",
+        title: "PDFs and external links",
+        desc: "The reader may load PDFs directly from the publisher. The publisher’s privacy practices apply when your browser connects to its website. Check the website address before downloading a file.",
       },
     ],
-    a11yHeading: "WCAG 2.1 AA+ Accessibility Features",
+    a11yHeading: "Reading and navigation",
     a11yItems: [
       {
-        title: "Skip-to-Content & Landmarks",
-        desc: "Semantic landmarks with a keyboard-accessible skip link.",
+        title: "Adjust the display",
+        desc: "Choose Settings in the mobile navigation bar or use the accessibility button at the bottom right on desktop. You can enlarge text, increase contrast and spacing, or reduce motion.",
       },
       {
-        title: "On-Demand Accessibility Modal",
-        desc: "Floating bottom-right trigger opens a keyboard-accessible modal with Text Size, High Contrast, Clear Spacing, and Reduce Motion controls.",
-      },
-      {
-        title: "High-Visibility Keyboard Focus",
-        desc: "Clear #DC143C focus-visible rings for keyboard-only users.",
-      },
-      {
-        title: "Bilingual Support (EN / नेपाली)",
-        desc: "Full English and Nepali localization across all 309 policies and UI controls.",
+        title: "Use the keyboard",
+        desc: "Press Tab to move between controls. At the top of the page, press Tab and then Enter on Skip to main content to bypass navigation.",
       },
     ],
   },
   footer: {
-    title: "Not Affiliated with the Government of Nepal",
-    lead: "Independent civic-tech reference. Not affiliated with, endorsed by, or operated by the Government of Nepal.",
-    point1Title: "Verify Official Texts:",
-    point1Desc: "Confirm current laws on Nepal Law Commission or nepal.gov.np.",
-    point2Title: "Open Policy Dataset:",
-    point2Desc: "Compiled from official Nepal government portals and public statutory archives.",
+    title: "Disclaimer",
+    lead: "Nepal Tech Policy Guide is an independent reference. The Government of Nepal does not operate or endorse it. The guide provides general information only and does not offer legal advice.",
+    verification: "Summaries, translations and policy status labels may be incomplete or out of date. Before relying on a policy, check the latest official text and amendments with the issuing authority.",
+    commission: "Nepal Law Commission",
+    government: "Government of Nepal",
   },
 };

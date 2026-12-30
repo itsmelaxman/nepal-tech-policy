@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { SecurityView } from "@/components/views/SecurityView";
 
-export const metadata: Metadata = {
-  title: "Security & Accessibility",
-  description:
-    "Industry-standard static web security controls and WCAG 2.1 AA+ accessibility features implemented in the Nepal Tech Policy Guide.",
-};
+export function generateMetadata() {
+  return pageMetadata("security-accessibility/", "Security & Accessibility",
+    "Learn how Nepal Tech Policy Guide handles searches, preferences and PDFs, and how to adjust the display or navigate with a keyboard.");
+}
 
 export default function SecurityAccessibilityPage() {
   return <SecurityView />;

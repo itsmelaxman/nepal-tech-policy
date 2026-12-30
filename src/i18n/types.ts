@@ -1,10 +1,19 @@
 export type Locale = "en" | "ne";
 
 export interface Translations {
+  errors: {
+    missingTitle: string;
+    missingDetail: string;
+    failedTitle: string;
+    failedDetail: string;
+    retry: string;
+    home: string;
+  };
   common: {
     siteName: string;
     skipToContent: string;
     opensNewTab: string;
+    clearSearch: string;
     resetFilters: string;
     previous: string;
     next: string;
@@ -12,6 +21,10 @@ export interface Translations {
     languageLabel: string;
     toggleSidebar: string;
     readSource: string;
+    shortName: string;
+    date: string;
+    subject: string;
+    source: string;
     copyLink: string;
     copied: string;
     allSubjects: string;
@@ -26,6 +39,11 @@ export interface Translations {
     a11yReset: string;
   };
   nav: {
+    navigation: string;
+    home: string;
+    search: string;
+    topics: string;
+    settings: string;
     allPolicies: string;
     subjectsHeading: string;
     securityA11y: string;
@@ -69,7 +87,6 @@ export interface Translations {
   };
   statuses: Record<string, string>;
   securityPage: {
-    badge: string;
     title: string;
     subtitle: string;
     secHeading: string;
@@ -80,9 +97,8 @@ export interface Translations {
   footer: {
     title: string;
     lead: string;
-    point1Title: string;
-    point1Desc: string;
-    point2Title: string;
-    point2Desc: string;
+    verification: string;
+    commission: string;
+    government: string;
   };
 }
