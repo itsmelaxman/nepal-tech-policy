@@ -72,7 +72,6 @@ nepal-tech-policy/
 │   ├── hooks/             # Filter and local reading-collection hooks
 │   ├── i18n/              # English & Nepali translations
 │   └── lib/               # Search, catalog, and review utilities
-├── PAGES.md               # GitHub Pages static build notes
 └── package.json
 ```
 

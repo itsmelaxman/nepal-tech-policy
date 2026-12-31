@@ -3,6 +3,7 @@ node_modules/
 out/
 .env*.local
 .DS_Store
+*.tsbuildinfo
 npm-debug.log*
 .github/*
 !.github/workflows/
