@@ -1,5 +1,7 @@
 name: Publish Nepal Tech Policy Guide
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
