@@ -2,16 +2,22 @@
   "name": "nepal-tech-policy-guide",
   "version": "1.0.0",
   "private": true,
-  "description": "Independent, accessible, security-hardened Nepal Tech Policy & Digital Governance Guide with official directory data.",
+  "description": "Independent English and Nepali guide to technology policy in Nepal.",
   "scripts": {
     "prepare-data": "node scripts/prepare-data.mjs",
-    "dev": "npm run prepare-data && next dev",
-    "build": "npm run prepare-data && next build",
+    "dev": "next dev",
+    "build": "next build",
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint src scripts",
     "typecheck": "tsc --noEmit",
-    "security:audit": "npm audit --audit-level=moderate"
+    "security:audit": "npm audit --audit-level=moderate",
+    "check:links": "node scripts/check-links.mjs",
+    "predev": "node scripts/social-cards.mjs",
+    "prebuild": "node scripts/social-cards.mjs",
+    "prebuild:pages": "node scripts/social-cards.mjs",
+    "test": "node --test scripts/catalog.test.mjs",
+    "review:queue": "node scripts/review-queue.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.97.0",
@@ -19,7 +25,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.6.1",
-    "react-select": "^5.10.2"
+    "react-select": "^5.10.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

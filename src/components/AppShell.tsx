@@ -1,5 +1,6 @@
 "use client";
 
+import { GuidePreferences } from "./GuidePreferences";
 import { MobileNav } from "./MobileNav";
 import { FloatingAccessibilityModal } from "./FloatingAccessibilityModal";
 import { TopicIcon } from "./TopicIcon";
@@ -8,7 +9,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import toast from "react-hot-toast";
-import policiesData from "@/data/govtech-policies.json";
+import policiesData from "@/data/policies.json";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { usePolicyFilter } from "./PolicyFilterContext";
 import { SiteFooter } from "./SiteFooter";
@@ -139,6 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="gpt-topbar-title">{t.common.siteName}</span>
           </div>
 
+          <GuidePreferences />
           <div className="lang-switch" role="group" aria-label={t.common.languageLabel}>
             <button
               type="button"

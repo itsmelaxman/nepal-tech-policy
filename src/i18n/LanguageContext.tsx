@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { safeGetStorage, safeSetStorage } from "@/lib/security";
+import { usePathname, useRouter } from "next/navigation";
 import { en } from "./en";
 import { ne } from "./ne";
 import type { Locale, Translations } from "./types";
@@ -24,7 +25,11 @@ const DICTIONARIES: Record<Locale, Translations> = { en, ne };
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const pathname = usePathname();
+  const router = useRouter();
+  const [preference, setLocaleState] = useState<Locale>("en");
+  const documentRoute = /^\/(ne\/)?documents\//.test(pathname);
+  const locale = documentRoute ? (pathname.startsWith("/ne/") ? "ne" : "en") : preference;
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -38,11 +43,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     document.documentElement.lang = locale;
-    safeSetStorage(STORAGE_KEY, locale);
-  }, [locale, hydrated]);
+    safeSetStorage(STORAGE_KEY, preference);
+  }, [locale, preference, hydrated]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
+    if (documentRoute) {
+      const path = pathname.replace(/^\/ne\//, "/");
+      router.replace(next === "ne" ? "/ne" + path : path, { scroll: false });
+    }
   };
 
   return (

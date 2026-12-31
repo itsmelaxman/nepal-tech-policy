@@ -1,5 +1,6 @@
 "use client";
 
+import { documentPath } from "@/lib/catalog";
 import Link from "next/link";
 import { isPdf } from "@/lib/documents";
 import { FileText, Copy, ExternalLink } from "lucide-react";
@@ -9,7 +10,7 @@ import { safeCopyText, sanitizeUrl } from "@/lib/security";
 import { SafeExternalLink } from "./SafeExternalLink";
 
 export function PolicyActions({ url, title, slug }: { slug: string; url: string; title: string }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const href = sanitizeUrl(url);
   if (!href) return null;
 
@@ -21,7 +22,7 @@ export function PolicyActions({ url, title, slug }: { slug: string; url: string;
   return (
     <div className="policy-actions-col">
       {isPdf(href) ? (
-        <Link className="btn" href={`/documents/${slug}/`} prefetch={false}>
+        <Link className="btn" href={documentPath(slug, locale)} prefetch={false}>
           <FileText size={16} aria-hidden="true" /> {t.common.readSource} (PDF)
           <span className="sr-only"> {title}</span>
         </Link>

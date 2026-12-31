@@ -104,7 +104,7 @@ export function FloatingAccessibilityModal({ open, setOpen }: {
             {/* Accessibility Controls positioned at the bottom of the modal */}
             <div className="a11y-controls-panel" aria-label={t.a11y.controlsHeading}>
               <div>
-                <p style={{ fontSize: "0.85rem", fontWeight: 600, color: "#003893", marginBottom: "0.5rem" }}>
+                <p style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-blue)", marginBottom: "0.5rem" }}>
                   {t.a11y.textSizeLabel}
                 </p>
                 <div className="a11y-option-grid" role="group" aria-label={t.a11y.textSizeLabel}>
@@ -145,7 +145,7 @@ export function FloatingAccessibilityModal({ open, setOpen }: {
               </div>
 
               <div>
-                <p style={{ fontSize: "0.85rem", fontWeight: 600, color: "#003893", marginBottom: "0.5rem" }}>
+                <p style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-blue)", marginBottom: "0.5rem" }}>
                   {t.a11y.displayModesLabel}
                 </p>
                 <div className="a11y-toggle-grid">

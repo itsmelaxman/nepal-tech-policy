@@ -1,4 +1,4 @@
-import catalog from "@/data/govtech-policies.json";
+import catalog from "@/data/policies.json";
 import { isPdf } from "./documents";
 
 export function findDocument(slug: string) {

@@ -68,7 +68,7 @@ export const en: Translations = {
   workspace: {
     heading: "What Nepal tech policy are you looking for?",
     subheading: "Search 309 Acts, policies, rules, and frameworks across 12 subjects.",
-    searchPlaceholder: "Search by name, short name, or year (e.g. ETA, privacy, MDMS, 2080)...",
+    searchPlaceholder: "Name, acronym or year",
     searchLabel: "Search policies and laws",
     statusLabel: "Status",
     statusNow: "In force or approved",
@@ -106,7 +106,7 @@ export const en: Translations = {
     secItems: [
       {
         title: "Search and preferences",
-        desc: "Search runs in your browser. The guide saves your language and display settings on this device. Clearing site data removes those preferences.",
+        desc: "Search runs in your browser. This browser stores preferences, bookmarks, the last 20 policies viewed and offline pages. Clear site data to remove them. A shared search link includes the search terms and filters.",
       },
       {
         title: "PDFs and external links",

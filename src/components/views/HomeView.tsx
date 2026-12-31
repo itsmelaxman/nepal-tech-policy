@@ -1,22 +1,23 @@
 "use client";
 
+import { reviewFor } from "@/lib/reviews";
 import Link from "next/link";
-import { isPdf } from "@/lib/documents";
+import { searchMatcher, documentPath } from "@/lib/catalog";
+import { useLibrary } from "@/hooks/useLibrary";
+import { useSearchState } from "@/hooks/useSearchState";
+import { SaveButton } from "../policy/SaveButton";
+import { LibraryBar, type View } from "../policy/LibraryBar";
+import { tools } from "@/i18n/tools";
 import { TopicIcon } from "../TopicIcon";
 import { Search, X, RotateCcw, ChevronDown, ChevronRight } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import Select, { components, type DropdownIndicatorProps, type StylesConfig } from "react-select";
+import { useMemo, useRef, useState } from "react";
+import { GuideSelect, type SelectOption } from "../GuideSelect";
 import toast from "react-hot-toast";
-import policiesData from "@/data/govtech-policies.json";
+import policiesData from "@/data/policies.json";
 import { sanitizeSearchQuery } from "@/lib/security";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { usePolicyFilter } from "../PolicyFilterContext";
-import { PolicyActions } from "../PolicyActions";
 
-interface SelectOption {
-  value: string;
-  label: string;
-}
+import { PolicyActions } from "../PolicyActions";
 
 const STATUS_GROUPS: Record<string, string> = {
   in_force: "now",
@@ -34,76 +35,22 @@ const STATUS_GROUPS: Record<string, string> = {
 
 const PAGE_SIZE = 20;
 
-function DropdownIndicator(props: DropdownIndicatorProps<SelectOption, false>) {
-  return (
-    <components.DropdownIndicator {...props}>
-      <ChevronDown size={18} aria-hidden="true" />
-    </components.DropdownIndicator>
-  );
-}
-
-const selectStyles: StylesConfig<SelectOption, false> = {
-  control: (base, state) => ({
-    ...base,
-    backgroundColor: "#FFFFFF",
-    border: "none",
-    boxShadow: state.isFocused ? "0 0 0 2px #DC143C" : "none",
-    borderRadius: "8px",
-    minHeight: "42px",
-    fontSize: "0.9rem",
-    cursor: "pointer",
-  }),
-  menu: (base) => ({
-    ...base,
-    backgroundColor: "#F7F9FC",
-    border: "none",
-    boxShadow: "none",
-    borderRadius: "10px",
-    padding: "4px",
-  }),
-  menuPortal: (base) => ({
-    ...base,
-    zIndex: 1100,
-  }),
-  option: (base, state) => ({
-    ...base,
-    borderRadius: "6px",
-    fontSize: "0.9rem",
-    cursor: "pointer",
-    backgroundColor: state.isSelected
-      ? "#003893"
-      : state.isFocused
-      ? "#EEF3FB"
-      : "transparent",
-    color: state.isSelected ? "#FFFFFF" : "#0F172A",
-  }),
-  singleValue: (base) => ({
-    ...base,
-    color: "#0F172A",
-    fontWeight: 500,
-  }),
-  placeholder: (base) => ({
-    ...base,
-    color: "#475569",
-  }),
-  indicatorSeparator: () => ({
-    display: "none",
-  }),
-};
-
 export function HomeView() {
   const { locale, t } = useLanguage();
-  const { selectedTopic, setSelectedTopic } = usePolicyFilter();
+  const { selectedTopic, setSelectedTopic, query, setQuery, statusGroup, setStatusGroup, page, setPage } = useSearchState();
+  const { saved, recent, toggle, clear } = useLibrary();
+  const [view, setView] = useState<View>("all");
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
-  const [statusGroup, setStatusGroup] = useState<"all" | "now" | "new" | "old">("all");
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  function changePage(next: number) {
+    setPage(next);
+    requestAnimationFrame(() => {
+      resultsRef.current?.focus({ preventScroll: true });
+      resultsRef.current?.scrollIntoView({ block: "start" });
+    });
+  }
 
   const topicMap = useMemo(() => {
     return new Map(
@@ -133,20 +80,17 @@ export function HomeView() {
   );
 
   const filtered = useMemo(() => {
-    const cleanQ = sanitizeSearchQuery(query).toLowerCase();
-    return policiesData.policies.filter((p) => {
-      if (selectedTopic !== "all" && p.topic !== selectedTopic) return false;
-      if (statusGroup !== "all" && STATUS_GROUPS[p.status] !== statusGroup) return false;
-      if (!cleanQ) return true;
-      return (
-        p.titleEn.toLowerCase().includes(cleanQ) ||
-        p.titleNe.toLowerCase().includes(cleanQ) ||
-        p.shortName.toLowerCase().includes(cleanQ) ||
-        p.sourceLabel.toLowerCase().includes(cleanQ) ||
-        p.searchText.includes(cleanQ)
-      );
-    });
-  }, [query, selectedTopic, statusGroup]);
+    const matches = searchMatcher(sanitizeSearchQuery(query));
+    const collection = view === "saved" ? saved : view === "recent" ? recent : null;
+    const rows = policiesData.policies.filter(p =>
+      (!collection || collection.includes(p.slug)) &&
+      (selectedTopic === "all" || p.topic === selectedTopic) &&
+      (statusGroup === "all" || STATUS_GROUPS[p.status] === statusGroup) && matches(p)
+    );
+    if (collection) rows.sort((a,b) => collection.indexOf(a.slug) - collection.indexOf(b.slug));
+    if (view === "timeline") rows.sort((a,b) => Number(b.yearBS) - Number(a.yearBS));
+    return rows;
+  }, [query, selectedTopic, statusGroup, view, saved, recent]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -156,6 +100,7 @@ export function HomeView() {
     selectedTopic !== "all" || statusGroup !== "all" || query.trim().length > 0;
 
   const handleReset = () => {
+    setView("all");
     setQuery("");
     setSelectedTopic("all");
     setStatusGroup("all");
@@ -239,16 +184,12 @@ export function HomeView() {
         <div className="gpt-prompt-controls">
           <div className="select-row">
             <div className="react-select-wrap">
-              <Select<SelectOption, false>
-                components={{ DropdownIndicator }}
+              <GuideSelect
                 instanceId="subject-select"
                 inputId="subject-select-input"
                 aria-label={t.nav.subjectsHeading}
                 options={subjectOptions}
                 value={selectedSubjectOption}
-                styles={selectStyles}
-                menuPortalTarget={mounted ? document.body : undefined}
-                menuPosition="fixed"
                 isSearchable
                 onChange={(opt) => {
                   setSelectedTopic(opt?.value ?? "all");
@@ -258,16 +199,12 @@ export function HomeView() {
             </div>
 
             <div className="react-select-wrap">
-              <Select<SelectOption, false>
-                components={{ DropdownIndicator }}
+              <GuideSelect
                 instanceId="status-select"
                 inputId="status-select-input"
                 aria-label={t.workspace.statusLabel}
                 options={statusOptions}
                 value={selectedStatusOption}
-                styles={selectStyles}
-                menuPortalTarget={mounted ? document.body : undefined}
-                menuPosition="fixed"
                 isSearchable={false}
                 onChange={(opt) => {
                   setStatusGroup((opt?.value as "all" | "now" | "new" | "old") ?? "all");
@@ -286,8 +223,9 @@ export function HomeView() {
         </div>
       </div>
 
-      {/* 2x2 Starter Cards when browsing unfiltered */}
-      {!hasActiveFilter && (
+      <LibraryBar view={view} saved={saved.length} recent={recent.length}
+        change={next => { setView(next); setPage(1); }} clear={clear} filtered={hasActiveFilter} />
+      {!hasActiveFilter && view === "all" && (
         <div className="starter-grid">
           {starters.map((s) => (
             <button
@@ -308,7 +246,7 @@ export function HomeView() {
       )}
 
       {/* Results Count */}
-      <div className="results-meta-row" aria-live="polite">
+      <div ref={resultsRef} tabIndex={-1} className="results-meta-row" aria-live="polite">
         <span>{countText}</span>
         {selectedTopic !== "all" && (
           <span className="tag-quiet tag-blue">{topicMap.get(selectedTopic)}</span>
@@ -331,7 +269,7 @@ export function HomeView() {
           {pageItems.map((p) => {
             const primaryTitle = locale === "ne" ? p.titleNe : p.titleEn;
             const secondaryTitle = locale === "ne" ? p.titleEn : p.titleNe;
-            const summary = locale === "ne" ? p.summaryNe : p.summaryEn;
+            const summary = reviewFor(p.slug, locale)?.overview ?? (locale === "ne" ? p.summaryNe : p.summaryEn);
             const kind = locale === "ne" ? p.kindNe : p.kindEn;
             const statusLabel = t.statuses[p.status] ?? p.status;
             const isExpanded = expandedSlug === p.slug;
@@ -379,11 +317,6 @@ export function HomeView() {
                     <p style={{ margin: 0 }}>
                       <strong>{t.common.subject}:</strong> {topicMap.get(p.topic) ?? p.topic}
                     </p>
-                    {!isPdf(p.officialUrl) && (
-                      <Link href={`/documents/${p.slug}/`} prefetch={false} className="link-action">
-                        {primaryTitle}
-                      </Link>
-                    )}
                     {p.sourceLabel && (
                       <p style={{ margin: 0 }}>
                         <strong>{t.common.source}:</strong> <bdi lang="en">{p.sourceLabel}</bdi>
@@ -393,6 +326,8 @@ export function HomeView() {
                 )}
 
                 <div className="policy-meta-line">
+                  <SaveButton title={primaryTitle} active={saved.includes(p.slug)} toggle={() => toggle(p.slug)} />
+                  <Link className="btn policy-action" prefetch={false} href={documentPath(p.slug, locale)}>{tools[locale].details}</Link>
                   <span className="tag-quiet tag-blue">{statusLabel}</span>
                   {kind && <span className="tag-quiet">{kind}</span>}
                   {p.yearBS && (
@@ -416,7 +351,7 @@ export function HomeView() {
               type="button"
               className="btn btn-soft"
               disabled={currentPage <= 1}
-              onClick={() => setPage((pg) => Math.max(1, pg - 1))}
+              onClick={() => changePage(currentPage - 1)}
             >
               {t.common.previous}
             </button>
@@ -424,7 +359,7 @@ export function HomeView() {
               type="button"
               className="btn btn-soft"
               disabled={currentPage >= totalPages}
-              onClick={() => setPage((pg) => Math.min(totalPages, pg + 1))}
+              onClick={() => changePage(currentPage + 1)}
             >
               {t.common.next}
             </button>

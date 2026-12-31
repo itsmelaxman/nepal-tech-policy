@@ -13,7 +13,7 @@ export function SecurityView() {
       </div>
 
       <section aria-label={t.securityPage.secHeading} style={{ marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "#003893" }}>
+        <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "var(--color-blue)" }}>
           {t.securityPage.secHeading}
         </h2>
         <div className="policy-list">
@@ -27,7 +27,7 @@ export function SecurityView() {
       </section>
 
       <section aria-label={t.securityPage.a11yHeading}>
-        <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "#003893" }}>
+        <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "var(--color-blue)" }}>
           {t.securityPage.a11yHeading}
         </h2>
         <div className="policy-list">

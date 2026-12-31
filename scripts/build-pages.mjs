@@ -10,11 +10,21 @@ const output = path.join(root, "pages-dist");
 const origin = new URL(process.env.SITE_URL || "https://itsmelaxman.github.io").origin;
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/nepal-tech-policy";
 try {
-  for (const name of ["package.json", "next.config.ts", "tsconfig.json", "eslint.config.mjs", "src"]) {
+  for (const name of ["package.json", "next.config.ts", "tsconfig.json", "eslint.config.mjs", "public", "src"]) {
     cpSync(name, path.join(work, name), {
       recursive: true,
       filter: file => path.relative(root, file) !== "src/app/documents/[slug]/file",
     });
+  }
+  // The server build reads request headers for canonical URLs. Only the
+  // static build knows its origin and document routes at compilation time.
+  for (const prefix of ["documents", "ne/documents", "topics"]) {
+    appendFileSync(path.join(work, "src/app", prefix, "[slug]/page.tsx"), `
+import catalog from "@/data/policies.json";
+export function generateStaticParams() {
+  return catalog.${prefix === "topics" ? "topics" : "policies"}.map(({ slug }) => ({ slug }));
+}
+`);
   }
   // Static route flags must be literal exports. Only add them to this copy.
   for (const route of ["llms.txt/route.ts", "sitemap.ts", "robots.ts"]) {
@@ -31,8 +41,10 @@ try {
   const llms = read("llms.txt");
   const url = origin + base + "/";
   if (!read("robots.txt").includes(url + "sitemap.xml")) throw Error("Invalid sitemap URL");
-  const { policies } = JSON.parse(readFileSync("src/data/govtech-policies.json", "utf8"));
-  for (const route of ["", "security-accessibility/", ...policies.map(p => "documents/" + p.slug + "/")]) {
+  const { policies, topics } = JSON.parse(readFileSync("src/data/policies.json", "utf8"));
+  for (const route of ["", "security-accessibility/", "about/", "topics/",
+    ...topics.map(t => "topics/" + t.slug + "/"),
+    ...policies.flatMap(p => ["documents/" + p.slug + "/", "ne/documents/" + p.slug + "/"])]) {
     const html = read(route + "index.html");
     if (!html.includes('rel="canonical" href="' + url + route + '"') ||
         !sitemap.includes("<loc>" + url + route + "</loc>") || !llms.includes(url + route + ")")) {

@@ -1,0 +1,32 @@
+{
+  "radio-act": {
+    "checked": "2026-12-31",
+    "en": {
+      "overview": "The Act regulates the possession, manufacture and use of equipment defined as radio machines in Nepal.",
+      "audience": "People and organisations that make, hold or use covered equipment.",
+      "provisions": "Sections 2–4 define the equipment and describe licensing and exemptions. The text addresses equipment used for licensed telecommunications services separately.",
+      "history": "The source notes commencement on 31 December 1959 and lists six amendments through January 2001."
+    },
+    "ne": {
+      "overview": "यस ऐनले नेपालमा रेडियो यन्त्रको परिभाषामा पर्ने उपकरण राख्ने, बनाउने र प्रयोग गर्ने कामलाई नियमन गर्छ।",
+      "audience": "सम्बन्धित उपकरण बनाउने, राख्ने वा प्रयोग गर्ने व्यक्ति र संस्था।",
+      "provisions": "दफा २–४ मा यन्त्रको परिभाषा, इजाजतपत्र र छुटको व्यवस्था छ। अनुमतिप्राप्त दूरसञ्चार सेवासँग सम्बन्धित उपकरणबारे छुट्टै व्यवस्था छ।",
+      "history": "स्रोतमा ३१ डिसेम्बर १९५९ बाट लागू भएको र जनवरी २००१ सम्मका छवटा संशोधन उल्लेख छन्।"
+    }
+  },
+  "national-broadcasting-act": {
+    "checked": "2026-12-31",
+    "en": {
+      "overview": "The Act sets out a framework for broadcasting programmes to the public in Nepal.",
+      "audience": "Broadcasting organisations, programme producers and broadcasters.",
+      "provisions": "Sections 2–4 define broadcasting, describe the government’s supervisory role and set out the programme broadcasting licence requirement.",
+      "history": "The source records publication on 9 June 1993 and lists amendments in 2001, 2006 and 2010."
+    },
+    "ne": {
+      "overview": "यस ऐनले नेपालमा सर्वसाधारणका लागि कार्यक्रम प्रसारण गर्ने व्यवस्था समेट्छ।",
+      "audience": "प्रसारण संस्था, कार्यक्रम निर्माता र प्रसारकहरू।",
+      "provisions": "दफा २–४ मा प्रसारणको परिभाषा, सुपरिवेक्षणमा सरकारको भूमिका र कार्यक्रम प्रसारणका लागि इजाजतपत्रसम्बन्धी व्यवस्था छ।",
+      "history": "स्रोतमा ९ जुन १९९३ मा प्रकाशित भएको र सन् २००१, २००६ र २०१० का संशोधन उल्लेख छन्।"
+    }
+  }
+}

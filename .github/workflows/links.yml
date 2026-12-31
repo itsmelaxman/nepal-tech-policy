@@ -1,0 +1,24 @@
+name: Check policy sources
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm run review:queue
+      - run: npm run check:links
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-review
+          path: |
+            link-report.json
+            review-queue.json

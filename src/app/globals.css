@@ -6,6 +6,7 @@
    ========================================================================== */
 
 :root {
+  --on-blue: #fff;
   --color-crimson: #dc143c;
   --color-crimson-deep: #b00e2f;
   --color-crimson-soft: #fdf2f4;
@@ -142,7 +143,7 @@ a:hover {
   top: 0;
   z-index: 1200;
   background-color: var(--color-blue);
-  color: var(--color-white);
+  color: var(--on-blue);
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -222,7 +223,7 @@ a:hover {
 }
 
 .brand-mark {
-  color: white;
+  color: var(--on-blue);
   background: var(--color-blue);
 }
 
@@ -295,7 +296,7 @@ a:hover {
 .sidebar-item-btn[aria-current="page"],
 .lang-btn[aria-pressed="true"] {
   background-color: var(--color-blue);
-  color: var(--color-white);
+  color: var(--on-blue);
   font-weight: 600;
 }
 
@@ -460,7 +461,7 @@ a:hover {
 
 .clear-query:hover {
   background: var(--color-blue);
-  color: white;
+  color: var(--on-blue);
 }
 
 .gpt-prompt-input::placeholder {
@@ -513,7 +514,6 @@ a:hover {
   background: var(--color-white);
   color: var(--color-blue);
   border: 1px solid currentColor;
-  padding: 0.4rem 0.75rem;
   font-weight: 500;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -681,8 +681,9 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 1rem;
-  min-height: 40px;
+  padding: 0.18rem 0.65rem;
+  min-height: 1.875rem;
+  line-height: 1.35;
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 0.9rem;
@@ -701,11 +702,11 @@ a:hover {
 
 .btn-blue {
   background-color: var(--color-blue);
-  color: var(--color-white);
+  color: var(--on-blue);
 }
 .btn-blue:hover:not(:disabled) {
   background-color: var(--color-blue-deep);
-  color: var(--color-white);
+  color: var(--on-blue);
 }
 
 .btn-soft {
@@ -752,7 +753,7 @@ a:hover {
   height: 50px;
   border-radius: var(--radius-md);
   background-color: var(--color-blue);
-  color: var(--color-white);
+  color: var(--on-blue);
   cursor: pointer;
 }
 
@@ -843,7 +844,7 @@ a:hover {
 
 .a11y-opt-btn[aria-pressed="true"] {
   background-color: var(--color-blue);
-  color: var(--color-white);
+  color: var(--on-blue);
   font-weight: 600;
 }
 
@@ -968,7 +969,7 @@ a:hover {
   .starter-card:is(:hover, :focus-visible) { transform: translateY(-3px); }
   .starter-card:is(:hover, :focus-visible) .starter-icon {
     background: var(--color-blue);
-    color: white;
+    color: var(--on-blue);
     transform: scale(1.06);
   }
   .policy-actions-col .btn:active { transform: scale(0.97); }
@@ -999,7 +1000,7 @@ a:hover {
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
     background: var(--color-white);
     border-top: 1px solid var(--color-surface-alt);
-    box-shadow: 0 -5px 20px rgb(15 23 42 / 5%);
+
   }
 
   .mobile-nav > :is(a, button) {
@@ -1029,10 +1030,100 @@ a:hover {
 
   .mobile-nav :is([aria-current], [aria-expanded="true"]) {
     background: var(--color-blue);
-    color: var(--color-white);
+    color: var(--on-blue);
     border-radius: var(--radius-md);
     font-weight: 600;
   }
 
   .mobile-nav :active svg { transform: scale(0.9); }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-white: #101928;
+  --color-surface: #19263a;
+  --color-surface-alt: #273954;
+  --color-ink: #f5f8ff;
+  --color-ink-secondary: #deebff;
+  --color-ink-muted: #bbcae1;
+  --color-blue: #9dc2ff;
+  --color-blue-soft: #223a60;
+  --color-blue-deep: #bed7ff;
+  --on-blue: #071e41;
+  --color-crimson: #ff91ab;
+}
+
+.gpt-topbar-left { flex: 1; min-width: 0; }
+.tools-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.5rem 1.25rem;
+}
+.btn[aria-pressed="true"] {
+  color: var(--on-blue);
+  background: var(--color-blue);
+}
+.reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; overflow-wrap: anywhere; }
+.reading :is(h1, h2, p, .tools-row) { margin: 0; }
+.reading h1 { font-size: 1.45rem; line-height: 1.4; }
+.reading h2, .reading h3 { font-size: 1.1rem; }
+.reading summary { cursor: pointer; font-weight: 600; color: var(--color-blue); }
+.reading :is(select, textarea) {
+  display: block;
+  background: var(--color-white);
+  color: var(--color-ink);
+  padding: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  margin-block: 0.65rem;
+}
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.comparison dt { color: var(--color-ink-muted); }
+.comparison dd { margin: 0 0 0.75rem; font-weight: 500; }
+.reading-progress { position: fixed; inset: 0 0 auto; z-index: 55; height: 3px; width: 100%; accent-color: var(--color-blue); }
+.offline-note { position: absolute; top: 100%; left: 0; right: 0; background: var(--color-blue-soft); text-align: center; }
+@media (max-width: 480px) {
+  .gpt-topbar { gap: 0.35rem; }
+  .gpt-topbar-title { font-size: 0.88rem; }
+  .tools-row .btn { padding-inline: 0.65rem; }
+}
+@media print {
+  .gpt-sidebar, .gpt-topbar, .mobile-nav, .a11y-fab, .reading-progress,
+  .no-print, .drawer-backdrop, iframe, .footer-links { display: none !important; }
+  .gpt-main-col { margin: 0; padding: 0; }
+  .reading, .gpt-shell { display: block; }
+  .reading * { color: black !important; background: white !important; }
+  .reading section { break-inside: avoid; }
+}
+@media (max-width: 640px) {
+  .library-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-bar .btn { min-width: 0; padding-inline: 0.25rem; }
+  .library-bar .btn:nth-child(5) { grid-column: 1 / -1; }
+}
+
+.results-meta-row { scroll-margin-top: 6rem; }
+.related-list { margin: 0; padding-inline-start: 1.75rem; }
+.related-list li + li { margin-top: 0.4rem; }
+html[lang="ne"] .related-list { list-style-type: devanagari; }
+.gpt-footer { padding-block: 0.75rem; }
+.footer-disclaimer { font-size: 0.8rem; line-height: 1.45; }
+.footer-disclaimer h2 { font-size: inherit; margin: 0; color: var(--color-ink); }
+.footer-disclaimer p { margin: 0.15rem 0; }
+.gpt-footer .footer-links { margin-top: 0.35rem; }
+
+
+.policy-action {
+  background: var(--color-white);
+  border: 1px solid currentColor;
+  color: var(--color-blue);
+}
+.policy-action:hover { background: var(--color-blue-soft); }
+.policy-action[aria-pressed="true"]:hover { background: var(--color-blue-deep); }
+
+html, .gpt-sidebar-scroll, .guide-select__menu-list {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-muted) 55%, transparent) transparent;
 }

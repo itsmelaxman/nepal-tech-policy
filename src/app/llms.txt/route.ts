@@ -1,5 +1,5 @@
 import { siteRoot } from "@/lib/site";
-import catalog from "@/data/govtech-policies.json";
+import catalog from "@/data/policies.json";
 
 export async function GET() {
   const root = await siteRoot();
@@ -14,13 +14,15 @@ export async function GET() {
     "",
     `- [Search policies](${root})`,
     `- [Security and accessibility](${root}security-accessibility/)`,
+    `- [About](${root}about/)`,
+    `- [Topics](${root}topics/)`,
     `- [Sitemap](${root}sitemap.xml)`,
   ];
   for (const topic of catalog.topics) {
-    lines.push("", `## ${topic.en}`, "");
+    lines.push("", `## [${topic.en}](${root}topics/${topic.slug}/)`, "");
     for (const policy of catalog.policies.filter(p => p.topic === topic.slug)) {
       const title = policy.titleEn.replace(/[\[\]\n]/g, " ");
-      lines.push(`- [${title}](${root}documents/${policy.slug}/)`);
+      lines.push(`- [${title}](${root}documents/${policy.slug}/) · [नेपाली](${root}ne/documents/${policy.slug}/)`);
     }
   }
   return new Response(lines.join("\n") + "\n", {

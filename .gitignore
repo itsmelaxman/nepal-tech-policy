@@ -13,3 +13,7 @@ npm-debug.log*
 /GovTech/
 /reference-govtech/
 /.pages-*/
+/link-report.json
+/public/cards/
+/review-queue.json
+!.github/workflows/links.yml

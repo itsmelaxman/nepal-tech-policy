@@ -1,0 +1,68 @@
+{
+  "national-commitment": {
+    "page": 1,
+    "en": "The commitment brings together priorities from election platforms, including digital public services, education, health and the technology industry.",
+    "ne": "यस प्रतिबद्धताले चुनावी घोषणापत्रका डिजिटल सार्वजनिक सेवा, शिक्षा, स्वास्थ्य र प्रविधि उद्योगसम्बन्धी प्राथमिकतालाई समेट्छ।",
+    "checked": "2026-12-31"
+  },
+  "declare-the-it-sector-a-national-strategic-industry-and-form": {
+    "page": 16,
+    "en": "The plan proposes strategic status for IT and a promotion board to support productivity and skilled employment.",
+    "ne": "उत्पादकत्व र दक्ष रोजगारी बढाउन सूचना प्रविधिलाई रणनीतिक उद्योग घोषणा गरी प्रवर्द्धन बोर्ड गठन गर्ने प्रस्ताव छ।",
+    "checked": "2026-12-31"
+  },
+  "invest-in-digital-infrastructure-data-centres-cloud-cyber": {
+    "page": 16,
+    "en": "Proposed investments combine connectivity, data centres and cloud services with safeguards for personal data and a preference for locally developed software.",
+    "ne": "सञ्चार सञ्जाल, डाटा सेन्टर र क्लाउडमा लगानीसँगै व्यक्तिगत विवरणको सुरक्षा र स्वदेशी सफ्टवेयरलाई प्राथमिकता दिने योजना छ।",
+    "checked": "2026-12-31"
+  },
+  "make-nepal-an-exporter-of-ai-and-computing-power-within-five": {
+    "page": 16,
+    "en": "The five-year export goal relies on developing domestic data centres, AI computing and digital service capacity.",
+    "ne": "पाँच वर्षभित्र निर्यात गर्ने लक्ष्यका लागि देशमै डाटा केन्द्र, कृत्रिम बुद्धिमत्ताका लागि कम्प्युटिङ र डिजिटल सेवाको क्षमता बढाउने प्रस्ताव छ।",
+    "checked": "2026-12-31"
+  },
+  "attract-multinational-technology-firms-and-open-government": {
+    "page": 17,
+    "en": "The proposal pairs efforts to attract foreign technology businesses with participation by local IT firms in government projects.",
+    "ne": "विदेशी प्रविधि कम्पनी आकर्षित गर्नुका साथै सरकारी डिजिटल परियोजनामा स्थानीय कम्पनीलाई सहभागी गराउने प्रस्ताव छ।",
+    "checked": "2026-12-31"
+  },
+  "national-satellite-sovereign-large-language-model-revised": {
+    "page": 17,
+    "en": "The plan connects satellite infrastructure and domestic language-model development with an updated Digital Nepal Framework and expanded Nagarik app.",
+    "ne": "उपग्रह र स्वदेशी भाषा मोडेल विकाससँगै डिजिटल नेपाल फ्रेमवर्क परिमार्जन र नागरिक एपका सेवा विस्तार गर्ने योजना छ।",
+    "checked": "2026-12-31"
+  },
+  "skills-in-emerging-technology-incubation-centres-it-parks": {
+    "page": 17,
+    "en": "The commitment links training in emerging fields with incubation centres, IT parks and support for innovation.",
+    "ne": "नयाँ प्रविधिको सीप विकासलाई इन्क्युबेसन केन्द्र, आईटी पार्क र नवप्रवर्तन सहयोगसँग जोड्ने प्रतिबद्धता छ।",
+    "checked": "2026-12-31"
+  },
+  "paperless-simplified-digital-system-for-business-procedures": {
+    "page": 3,
+    "en": "The plan would simplify industry registration and renewals by moving the steps to a paperless system.",
+    "ne": "उद्योग दर्तादेखि नवीकरणसम्मको प्रक्रिया कागजरहित डिजिटल प्रणालीबाट सरल बनाउने प्रस्ताव छ।",
+    "checked": "2026-12-31"
+  },
+  "coding-data-ai-and-cyber-security-skills-in-the-curriculum": {
+    "page": 9,
+    "en": "The education proposal introduces coding, data, AI and cybersecurity skills from school level and connects IT study with work experience.",
+    "ne": "विद्यालयदेखि नै कोडिङ, डाटा, कृत्रिम बुद्धिमत्ता र साइबर सुरक्षाको सीप सिकाउँदै आईटी अध्ययनलाई कामको अनुभवसँग जोड्ने प्रस्ताव छ।",
+    "checked": "2026-12-31"
+  },
+  "one-citizen-one-digital-health-profile": {
+    "page": 12,
+    "en": "The health section proposes an individual digital profile for each citizen as part of wider efforts to improve access to services.",
+    "ne": "स्वास्थ्य सेवामा पहुँच बढाउने योजनाअन्तर्गत प्रत्येक नागरिकको छुट्टै डिजिटल स्वास्थ्य प्रोफाइल प्रस्ताव गरिएको छ।",
+    "checked": "2026-12-31"
+  },
+  "ai-and-digital-technology-based-early-warning-for-disasters": {
+    "page": 21,
+    "en": "The plan combines digital alerts and AI with risk assessment to provide earlier warning of disasters.",
+    "ne": "विपद्को अग्रिम जानकारी दिन जोखिम मूल्याङ्कन, डिजिटल सूचना र कृत्रिम बुद्धिमत्ताको प्रयोग गर्ने योजना छ।",
+    "checked": "2026-12-31"
+  }
+}
