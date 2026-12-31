@@ -17,7 +17,8 @@
     "prebuild": "node scripts/social-cards.mjs",
     "prebuild:pages": "node scripts/social-cards.mjs",
     "test": "node --test scripts/catalog.test.mjs",
-    "review:queue": "node scripts/review-queue.mjs"
+    "review:queue": "node scripts/review-queue.mjs",
+    "clean": "rm -rf .next out dist"
   },
   "dependencies": {
     "lucide-react": "^1.97.0",
