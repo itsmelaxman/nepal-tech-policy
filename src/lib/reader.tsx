@@ -20,7 +20,7 @@ export async function readerMetadata({ params }: Props, locale: Locale) {
     reviewFor(p.slug, locale)?.overview ?? [title, topic?.[locale], status, p.sourceLabel].join(" · "));
   const image = root + "cards/" + p.slug + ".png";
   return { ...meta, alternates: { canonical: languages[locale], languages },
-    openGraph: { ...meta.openGraph, images: [image] },
+    openGraph: { ...meta.openGraph, images: [{ url: image, width: 1200, height: 630, alt: title }] },
     twitter: { ...meta.twitter, card: "summary_large_image" as const, images: [image] } };
 }
 

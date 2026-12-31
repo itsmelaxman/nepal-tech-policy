@@ -14,12 +14,26 @@ export async function siteRoot() {
 }
 
 export async function pageMetadata(path: string, title: string, description: string): Promise<Metadata> {
-  const url = (await siteRoot()) + path;
+  const root = await siteRoot();
+  const url = root + path;
+  const defaultImage = root + "cards/default.png";
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", siteName: "Nepal Tech Policy Guide", title, description, url },
-    twitter: { card: "summary", title, description },
+    openGraph: {
+      type: "website",
+      siteName: "Nepal Tech Policy Guide",
+      title,
+      description,
+      url,
+      images: [{ url: defaultImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [defaultImage],
+    },
   };
 }
