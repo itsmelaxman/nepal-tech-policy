@@ -1,21 +1,92 @@
 # Nepal Tech Policy Guide
 
-Use Node 26 and run `npm ci`, then `npm run dev`. The guide needs no sibling checkout for development or deployment. Next.js downloads Mukta when building. The PDF reader uses the original publisher. See [Pages deployment](PAGES.md) for the separate static build.
+An open-source, bilingual (**English** and **Nepali**) web application for discovering, reading, and verifying technology and digital governance policies in Nepal.
 
-## Data and attribution
+Live site (GitHub Pages): **https://itsmelaxman.github.io/nepal-tech-policy/**
 
-The local catalog in `src/data/policies.json` preserves the earlier project snapshot, previously named `govtech-policies.json`. Each record points to the publishing website. The catalog is not a live feed. Verify current status separately from the document’s contents.
+---
 
-The optional `npm run prepare-data -- /path/to/reference-govtech` imports five institution names, public websites and directory dates from a local GovTech Nepal directory checkout. The initial snapshot used revision `21fb1b2`. Its README describes the project as open source. No explicit license file was found in the checkout. Check reuse terms before distributing additional material. The guide does not bundle the office directory or contact lists.
+## Features
 
-## Maintenance
+- **Bilingual Catalog (`EN` / `NE`):** Browse policy documents, topic guides, and reform commitments in English and Nepali (`/`, `/ne/...`).
+- **Search & Topic Filtering:** Filter documents by topic, status, and keyword via client-side search hooks.
+- **Document Reader & PDF Preview:** Dedicated document pages with source attribution, review notes, and external PDF links.
+- **Offline-Ready PWA:** Service worker caches the homepage and saved policy pages for offline reading.
+- **Static Export & SEO:** Generates static pages (`pages-dist/`), OpenGraph social cards, `sitemap.xml`, `robots.txt`, and `llms.txt`.
+- **Automated Source Verification:** Scheduled and push-triggered link-checking and review-queue generation.
 
-- Run `npm test`, `npm run lint`, and `npm run typecheck` before a build.
-- Run `npm run check:links` to check public publisher responses. Inspect the local `link-report.json`. The script stops at redirects, preserves certificate checks and exits nonzero when manual review is needed. A successful HTTP response does not confirm a document’s content.
-- Run `npm run review:queue` to group pending reviews by publisher document in `review-queue.json`. Neither report is published.
-- Record bilingual notes only after reading the linked edition. Use `reviews.json` for individual documents, `agenda.json` for numbered reform items and `commitments.json` for the National Commitment. Record the review date and PDF page, and distinguish proposals from enforcement. Review dates refer to the edition checked. Existing catalog notes remain unverified.
-- Saved records and reading history stay in the browser. In production a service worker caches the homepage and saved policy pages in both languages. External PDFs require a connection. Correction reports are copied locally for manual delivery.
+---
 
-## Project structure
+## Tech Stack
 
-Routes and metadata live in `src/app`. Shared search, catalog and review utilities live in `src/lib`. The `src/hooks` modules manage filters and local collections. Reader widgets live in `src/components/policy`. The guide uses Mukta, Lucide icons, shared CSS tokens and responsive layouts. Earlier planning documents describe the original design.
+- **Framework:** Next.js 15 (App Router, Static Export for GitHub Pages)
+- **UI:** React 19, TypeScript, Tailwind CSS, Lucide React, Mukta (`next/font/google`)
+- **Runtime:** Node.js `>= 26`
+- **Testing & Quality:** Node native test runner (`node --test`), ESLint, TypeScript (`tsc --noEmit`)
+
+---
+
+## Getting Started
+
+```bash
+# 1. Install dependencies
+npm ci
+
+# 2. Start local development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Available Scripts
+
+| Script | Description |
+| :--- | :--- |
+| `npm run dev` | Generate social cards and start Next.js dev server |
+| `npm run build` | Build standard Next.js production bundle |
+| `npm run build:pages` | Build static GitHub Pages bundle into `pages-dist/` |
+| `npm test` | Run catalog & data integrity unit tests (`scripts/catalog.test.mjs`) |
+| `npm run lint` | Run ESLint across `src` and `scripts` |
+| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
+| `npm run check:links` | Verify external publisher URLs and write `link-report.json` |
+| `npm run review:queue` | Group pending document reviews into `review-queue.json` |
+| `npm run security:audit` | Run `npm audit --audit-level=moderate` |
+
+---
+
+## Project Structure
+
+```text
+nepal-tech-policy/
+├── .github/workflows/
+│   ├── pages.yml          # Auto build & deploy to GitHub Pages on push to main
+│   └── links.yml          # Link & review-queue checks on data changes / weekly cron
+├── public/                # Static assets & generated social cards
+├── scripts/               # Build, social-card, link-check, and unit test scripts
+├── src/
+│   ├── app/               # Next.js App Router pages (EN/NE routes, sitemap, robots, llms.txt)
+│   ├── components/        # Reusable UI and policy reader components
+│   ├── data/              # Structured policy catalog, reviews, agenda & commitments JSON
+│   ├── hooks/             # Filter and local reading-collection hooks
+│   ├── i18n/              # English & Nepali translations
+│   └── lib/               # Search, catalog, and review utilities
+├── PAGES.md               # GitHub Pages static build notes
+└── package.json
+```
+
+---
+
+## Deployment & CI/CD (GitHub Pages)
+
+1. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Pushing to `main` automatically triggers [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which runs `npm test`, `npm run lint`, `npm run build:pages`, and deploys `pages-dist/` to GitHub Pages.
+3. Updating `src/data/**` (or the weekly Monday `02:00 UTC` schedule) runs [`.github/workflows/links.yml`](.github/workflows/links.yml) to verify publisher URLs and upload `source-review` artifacts.
+
+---
+
+## Data & Attribution
+
+- Policy records in `src/data/policies.json` reference public publisher websites. Always verify current legal/enforcement status directly from the official issuing institution.
+- Saved reading lists and history are stored locally in the user's browser (`localStorage`).
